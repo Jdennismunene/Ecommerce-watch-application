@@ -16,7 +16,7 @@
         <video class="video-slide" src="watch4.mp4" autoplay muted loop></video>
         <video class="video-slide" src="watch5.mp4" autoplay muted loop></video>
 
-        <form action="" class="content">
+        <form action="signUp.php" method="POST" class="content">
         <div class="input-box">
             <div class="header">
                 <div class="info">
@@ -27,25 +27,25 @@
             </div>
             <div class="input-form">
                 <label for="Name">First Name</label>
-                <input type="text" placeholder="Enter First Name" required>
+                <input type="text" name="fname" placeholder="Enter First Name" required>
             </div>
             <div class="input-form">
                 <label for="Name">Last Name</label>
-                <input type="text" placeholder="Enter last Name" required>
+                <input type="text" name="lname" placeholder="Enter last Name" required>
             </div>
             <div class="input-form">
                 <label for="Name">Email</label>
-                <input type="text" placeholder="Enter email" required>
+                <input type="text" name="email" placeholder="Enter email" required>
             </div>
             <div class="input-form">
                 <label for="Name">Password</label>
-                <input type="text" placeholder="Enter Password" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
             </div>
             <div class="input-form">
                 <label for="Name">Confirm Password</label>
-                <input type="text" placeholder="Confirm Password" required>
+                <input type="password" name="cpassword" placeholder="Confirm Password" required>
             </div>
-            <button type="submit">Sign Up</button>
+            <button type="submit" name="signup">Sign Up</button>
         </div>
         </form>
     </div>

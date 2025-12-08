@@ -88,3 +88,60 @@ setInterval(() => {
     currentSlide = (currentSlide + 1) % testimonialSlides.length;
     showTestimonialSlide(currentSlide);
 }, 10000);
+
+document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        fetch("check_login.php")
+        .then(res => res.json())
+        .then(data => {
+
+            if (!data.logged_in) {
+                showToast("Please sign up or log in to add items to cart!");
+                return;
+            }
+
+            // Redirect to cart add page
+            window.location.href = "add_to_cart.php?id=" + btn.dataset.productId;
+
+        });
+
+    });
+});
+
+
+document.querySelectorAll(".add-to-fav").forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        fetch("check_login.php")
+        .then(res => res.json())
+        .then(data => {
+
+            if (!data.logged_in) {
+                showToast("Please create an account to save favorites!");
+                return;
+            }
+
+            window.location.href = "add_to_favorite.php?id=" + btn.dataset.productId;
+
+        });
+
+    });
+});
+
+
+function showToast(msg){
+    alert(msg);  // replace with your custom toast UI
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
